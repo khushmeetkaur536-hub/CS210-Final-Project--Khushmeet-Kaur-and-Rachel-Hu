@@ -1,1 +1,1 @@
-# CS210-Final-Project--Khushmeet-Kaur-and-Rachel-Hu
+# CS210-Final-Project--product-return-risk-prediction
