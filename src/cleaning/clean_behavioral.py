@@ -1,9 +1,10 @@
 import pandas as pd
 import numpy as np
+import os
 
-from src.config import DATA, PROCESSED, RESULTS, FILES
+from src.config import data, processed, result, files
 
-df = pd.read_csv(DATA / FILES["business"])
+df = pd.read_csv(os.path.join(data / files["business"]))
 
 print("Original shape:", df.shape)
 print(df.head())
@@ -48,3 +49,41 @@ nonnegative_columns = [
 
 for col in nonnegative_columns:
     df.loc[df[col] < 0, col] = np.nan
+
+df.loc[
+    (df["weekly_active_days"] < 0) |
+    (df["weekly_active_days"] > 7),
+    "weekly_active_days"
+] = np.nan
+
+df.loc[
+    (df["csat_score"] < 1) |
+    (df["csat_score"] > 5),
+    "csat_score"
+] = np.nan
+
+df.loc[
+    (df["nps_score"] < -100) |
+    (df["nps_score"] > 100),
+    "nps_score"
+] = np.nan
+
+assert df["churn"].isin([0, 1]).all()
+
+quality = pd.DataFrame({
+    "missing_before": missing_before,
+    "missing_after": df.isna().sum()
+})
+
+quality.to_csv(
+    os.path.join(result / "metrics/business_quality.csv")
+)
+
+df.to_csvdf.to_csv(
+    os.path.join(processed / "business_clean.csv"),
+    index=False
+)
+
+print("Cleaned shape:", df.shape)
+print(df.isna().sum())
+print("Churn rate:", df["churn"].mean())
