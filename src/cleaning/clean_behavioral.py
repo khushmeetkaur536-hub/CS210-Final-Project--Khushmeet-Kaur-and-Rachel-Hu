@@ -4,7 +4,7 @@ import os
 
 from src.config import data, processed, result, files
 
-df = pd.read_csv(os.path.join(data / files["business"]))
+df = pd.read_csv(os.path.join(data, files["business"]))
 
 print("Original shape:", df.shape)
 print(df.head())
@@ -76,11 +76,11 @@ quality = pd.DataFrame({
 })
 
 quality.to_csv(
-    os.path.join(result / "metrics/business_quality.csv")
+    os.path.join(result, "metrics", "business_quality.csv")
 )
 
-df.to_csvdf.to_csv(
-    os.path.join(processed / "business_clean.csv"),
+df.to_csv(
+    os.path.join(processed, "business_clean.csv"),
     index=False
 )
 

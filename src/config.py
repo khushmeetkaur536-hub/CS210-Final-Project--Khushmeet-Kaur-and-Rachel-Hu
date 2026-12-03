@@ -1,14 +1,16 @@
 from pathlib import Path
+import os
 
-root = Path(__file__).resolve().parents[1]
-data = root / "data"
-processed = data / "processed"
-result = root / "results"
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-processed.mkdir(parents=True, exist_ok=True)
-(result / "figures").mkdir(parents=True, exist_ok=True)
-(result / "metrics").mkdir(parents=True, exist_ok=True)
-(result / "predictions").mkdir(parents=True, exist_ok=True)
+data = os.path.join(root, "data")
+processed = os.path.join(data, "processed")
+result = os.path.join(root, "results")
+
+os.makedirs(processed, exist_ok=True)
+os.makedirs(os.path.join(result, "figures"), exist_ok=True)
+os.makedirs(os.path.join(result, "metrics"), exist_ok=True)
+os.makedirs(os.path.join(result, "predictions"), exist_ok=True)
 
 the_static_columns_business = [
     "customer_id", "gender", "age", "customer_segment", "tenure_months", 
@@ -39,7 +41,7 @@ files = {"business": "customer_churn_business_dataset.csv",
 }
 
 static_columns_master = {
-    "business": the_static_columns[1:],
+    "business": the_static_columns_business[1:],
     "customer": [
         "age", "gender", "tenure", "subscription_type", "contract_length", 
         "total_spend"
@@ -47,7 +49,7 @@ static_columns_master = {
 }
 
 behavioral_columns_master = {
-    "business": the_behavioral_columns[1:],
+    "business": the_behavioral_columns_business[1:],
     "customer": [
         "usage_frequency", "support_calls", "payment_delay", "last_interaction"
     ]
